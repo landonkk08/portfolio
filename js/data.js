@@ -75,7 +75,7 @@ window.PORTFOLIO = {
   // it's kept encrypted in js/secret.js. To change it, edit
   // tools/secret.local.json and run: node tools/encrypt-secret.mjs
 
-  projectsIntro: "A one-line intro to your work. Pick a filter or open a project for details.",
+  projectsIntro: "Pick a filter or open a project for details.",
 
   // Shown in the Projects window and the plain view while `projects` below is
   // empty, with a "Visit my GitHub" button if you have a GitHub link above.
@@ -88,10 +88,10 @@ window.PORTFOLIO = {
   // screen. Use a project's id from the list below. If it doesn't match, the
   // first project is shown. While it's null (or there are no projects), the
   // card is hidden.
-  featured: null,
+  featured: "my-grades-for-d2l",
 
-  /* Projects. Empty for now: the Projects window shows `projectsEmpty` above.
-     To add one, copy this template inside the [ ] and fill it in:
+  /* Projects. If this list is empty, the Projects window shows `projectsEmpty`
+     above. To add one, copy this template inside the [ ] and fill it in:
 
     {
       id: "my-project",              // short, unique, no spaces (used in links)
@@ -109,5 +109,26 @@ window.PORTFOLIO = {
       gallery: []                    // optional extra screenshot paths
     },
   */
-  projects: []
+  projects: [
+    {
+      id: "my-grades-for-d2l",
+      title: "My Grades for D2L",
+      category: "software",
+      year: "2026",
+      summary: "A browser extension that shows grades and upcoming work for every D2L class in one place.",
+      description: [
+        "D2L Brightspace can make students open each class to check a grade or find what's due. My Grades for D2L adds one panel with the final grade for every current class, overdue work and everything due in the next 7 days.",
+        "Grades a class has released are marked Official. The rest are estimated from scores and class weights, leaving out ungraded work. New grades and classes appear automatically, with no limit on the number of classes.",
+        "It's built for privacy. It asks for access to one D2L address, only reads from it, and never saves grades or sends them anywhere else. A security review before release found that a redirect could lead a request to another site, so the extension now refuses redirects.",
+        "It's tested with automated checks in Firefox and Edge against a pretend D2L site with made-up classes. The store release is in progress. It's an independent project, not made or endorsed by D2L Corporation. The screenshot uses made-up data."
+      ],
+      tags: ["JavaScript", "WebExtensions (Manifest V3)", "HTML", "CSS", "D2L Brightspace API"],
+      links: [{ label: "Privacy policy", url: "my-grades-privacy.html" }],
+      image: "assets/projects/my-grades-for-d2l.png",
+      imageAlt: "The My Grades panel beside an example school page, listing four made-up classes with grades, overdue work and upcoming work.",
+      color: "#4C9BE8",
+      video: null,
+      gallery: []
+    }
+  ]
 };

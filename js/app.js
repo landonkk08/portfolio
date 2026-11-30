@@ -377,7 +377,7 @@
       Object.keys(CATS).filter((k) => counts[k]).map((k) => [k, CATS[k].label, counts[k]]));
 
     body.innerHTML = `
-      <p class="eyebrow">${D.projects.length} projects</p>
+      <p class="eyebrow">${D.projects.length} ${D.projects.length === 1 ? "project" : "projects"}</p>
       <h2 class="win-h">Selected work</h2>
       <p class="lead">${esc(D.projectsIntro)}</p>
       <div class="filters" role="group" aria-label="Filter projects">

@@ -176,7 +176,7 @@ Add `gallery: ["assets/projects/shot-1.png", ...]` to a project in `js/data.js`.
 
 - `index.html#projects` opens the Projects window
 - `index.html#about`, `#skills`, `#contact`, `#resume`, `#settings`, `#shortcuts`
-- `index.html#project/game-one` opens a single project (uses the project's `id`)
+- `index.html#project/my-grades-for-d2l` opens a single project (uses the project's `id`)
 
 ## Deploying to GitHub Pages
 
