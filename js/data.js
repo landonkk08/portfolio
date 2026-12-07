@@ -120,10 +120,13 @@ window.PORTFOLIO = {
         "D2L Brightspace can make students open each class to check a grade or find what's due. My Grades for D2L adds one panel with the final grade for every current class, overdue work and everything due in the next 7 days.",
         "Grades a class has released are marked Official. The rest are estimated from scores and class weights, leaving out ungraded work. New grades and classes appear automatically, with no limit on the number of classes.",
         "It's built for privacy. It asks for access to one D2L address, only reads from it, and never saves grades or sends them anywhere else. A security review before release found that a redirect could lead a request to another site, so the extension now refuses redirects.",
-        "It's tested with automated checks in Firefox and Edge against a pretend D2L site with made-up classes. The store release is in progress. It's an independent project, not made or endorsed by D2L Corporation. The screenshot uses made-up data."
+        "It's tested with automated checks in Firefox and Edge against a pretend D2L site with made-up classes. It's available for Firefox. It's an independent project, not made or endorsed by D2L Corporation. The screenshot uses made-up data."
       ],
       tags: ["JavaScript", "WebExtensions (Manifest V3)", "HTML", "CSS", "D2L Brightspace API"],
-      links: [{ label: "Privacy policy", url: "my-grades-privacy.html" }],
+      links: [
+        { label: "Add to Firefox", url: "https://addons.mozilla.org/firefox/addon/my-grades-for-d2l/" },
+        { label: "Privacy policy", url: "my-grades-privacy.html" }
+      ],
       image: "assets/projects/my-grades-for-d2l.png",
       imageAlt: "The My Grades panel beside an example school page, listing four made-up classes with grades, overdue work and upcoming work.",
       color: "#4C9BE8",
