@@ -6,6 +6,15 @@
     { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const CATS = { games: "Games", software: "Software", design: "Design" };
   const ext = (url) => /^https?:/i.test(url) ? ' target="_blank" rel="noopener noreferrer"' : "";
+  // Same rule as js/app.js: only https:, mailto: or a path on this site.
+  const safeUrl = (url) => {
+    const s = String(url ?? "").trim();
+    const bare = s.replace(/[\u0000- \u007f]/g, "");
+    return /^(https:|mailto:)/i.test(bare) || !/^[a-z][a-z\d+.-]*:/i.test(bare) ? s : "";
+  };
+  D.resume = safeUrl(D.resume) || null;
+  D.socials = (D.socials || []).filter((s) => safeUrl(s.url));
+  D.projects.forEach((p) => { p.links = (p.links || []).filter((l) => safeUrl(l.url)); });
   const o = D.owner;
 
   const projects = D.projects.map((p) => `

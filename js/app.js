@@ -47,6 +47,32 @@
   const catLabel = (c) => (CATS[c] ? CATS[c].label : c || "");
   const extLink = (url) => /^https?:/i.test(url) ? ' target="_blank" rel="noopener noreferrer"' : "";
 
+  // Links and files from data.js may only be https:, mailto: or a path on
+  // this site. Anything else (javascript:, data:, http: ...) returns "".
+  // Browsers ignore spaces, tabs and newlines inside a scheme, so those are
+  // removed before checking.
+  const safeUrl = (url) => {
+    const s = String(url ?? "").trim();
+    const bare = s.replace(/[\u0000- \u007f]/g, "");
+    return /^(https:|mailto:)/i.test(bare) || !/^[a-z][a-z\d+.-]*:/i.test(bare) ? s : "";
+  };
+
+  // Drop unsafe links once, before anything is drawn. A video that isn't on
+  // YouTube isn't embedded: it becomes a "Watch video" link instead.
+  D.resume = safeUrl(D.resume) || null;
+  D.owner.avatar = safeUrl(D.owner.avatar) || null;
+  D.socials = (D.socials || []).filter((s) => safeUrl(s.url));
+  D.projects.forEach((p) => {
+    p.image = safeUrl(p.image) || null;
+    p.gallery = (p.gallery || []).filter(safeUrl);
+    p.links = (p.links || []).slice();
+    if (p.video && !videoEmbed(p.video)) {
+      p.links.push({ label: "Watch video", url: p.video });
+      p.video = null;
+    }
+    p.links = p.links.filter((l) => safeUrl(l.url));
+  });
+
   /* ---------- Apps ---------- */
   const APPS = {
     projects: { title: "Projects", icon: "folder", w: 780, h: 580, render: renderProjects },
@@ -412,10 +438,11 @@
   }
 
   // Any YouTube link (watch, youtu.be, shorts or embed) becomes a
-  // privacy-enhanced youtube-nocookie.com embed. Other URLs are used as-is.
+  // privacy-enhanced youtube-nocookie.com embed. Anything else returns null
+  // (it's shown as a plain "Watch video" link; see the cleanup near the top).
   function videoEmbed(url) {
     const m = String(url).match(/(?:youtube(?:-nocookie)?\.com\/(?:embed\/|shorts\/|watch\?(?:.*&)?v=)|youtu\.be\/)([\w-]{11})/);
-    return m ? `https://www.youtube-nocookie.com/embed/${m[1]}` : url;
+    return m ? `https://www.youtube-nocookie.com/embed/${m[1]}` : null;
   }
 
   // Click-to-load videos: nothing is fetched from YouTube (or another video
